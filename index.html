@@ -10,7 +10,7 @@
 </head>
 
 <body>
-
+<!-- --------------------  Navbar ----------- -->
     <nav class="navbar">
         <h1 class="nav-head">
             Preetha/>
@@ -27,18 +27,19 @@
 
         <div class="toggle-btn" id="toggle-btn" onclick="showNavbar()"><i class="fa-solid fa-bars"></i></div>
     </nav>
-
-    <div class="down-bar" id="down-bar">
+<!-- -------------------- Sidebar------------ -->
+    <div class="side-bar" id="side-bar">
         <div class="close-btn" onclick="closeNavbar()"><i class="fa-solid fa-xmark"></i></div>
-        <ul class="down-navbar-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#project">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
+        <ul class="side-navbar-links">
+            <li><a href="#home" class="menu-item"  >Home</a></li>
+            <li><a href="#about" class="menu-item" >About</a></li>
+            <li><a href="#skills"class="menu-item" >Skills</a></li>
+            <li><a href="#project"class="menu-item">Projects</a></li>
+            <li><a href="#contact"class="menu-item">Contact</a></li>
 
         </ul>
     </div>
+<!-- -------------------- Home Section --------- -->
     <section class="profile-page" id="home">
 
         <div class="content">
@@ -71,7 +72,7 @@
         </div>
 
     </section>
-
+<!-- -------------------- About Section --------- -->
     <section class="about" id="about">
         <div class="section-title">
             <h1>About <span style="color: #014545; margin-left: 10px;">ME</span></h1>
@@ -116,7 +117,7 @@
         </div>
 
     </section>
-
+<!-- -------------------- Skills Section ------------->
     <section class="skills" id="skills">
         <div class="section-title">
             <h1>Skills</h1>
@@ -186,7 +187,7 @@
         </div>
 
     </section>
-
+<!-- --------------------- Project Section ----------->
     <section class="project" id="project">
         <div class="section-title">
             <h1>Projects</h1>
@@ -266,7 +267,7 @@
             </div>
         </div>
     </section>
-
+<!-- --------------------- Contact Section ----------->
     <section class="contact" id="contact">
         <div class="section-title">
             <h1>Get In Touch</h1>
@@ -321,7 +322,7 @@
         </div>
 
     </section>
-
+<!-- --------------------- Footer Section ----------->
     <footer class="footer">
         <div class="footer-content">
             <h4>Preetha 💖./></h4>
@@ -344,7 +345,7 @@
         </div>
 
     </footer>
-
+<!-- --------------------- Script ----------->
     <script>
         
         function filterProjects(category){
@@ -359,19 +360,30 @@
             });
         }
 
-        var sidenav=document.querySelector(".down-bar")
-function showNavbar(){
-    sidenav.style.left="0"
-}
-function closeNavbar(){
-    sidenav.style.left="-60%"
-}
-window.addEventListener("resize",function(){
-    if(window.innerWidth>768){
-        sidenav.style.left="-60%";
-    }
-});
+        const sidenav=document.querySelector(".side-bar")
 
+        function showNavbar(){
+            sidenav.style.left="0"
+        }
+
+        function closeNavbar(){
+            sidenav.style.left="-60%"
+        }
+        
+        window.addEventListener("resize",function(){
+            if(window.innerWidth>768){
+                sidenav.style.left="-60%";
+            }
+        });
+
+        
+        const menuItems =  document.querySelectorAll(".menu-item");
+        menuItems.forEach(item =>{
+            item.addEventListener("click", () => {
+            sidenav.style.left="-60%";
+        });
+        });
+    
     </script>
 
 </body>
