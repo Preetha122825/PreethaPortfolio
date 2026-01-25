@@ -66,18 +66,22 @@ nav{
   display: none;
   cursor: pointer;
 }
+.close-btn{
+  text-align: end;
+  margin-right:20px;
+}
 .side-bar{
+  text-align: center;
   background: #059494;
   width:50%;
   height:100%;
   position: fixed;
   top:0px;
-  padding:20px;
+  padding:10px;
   color:white;
   left:-60%;
   transition:2s;
   z-index:1000;
-  /* height: 100%; */
 }
 
 .side-navbar-links{
